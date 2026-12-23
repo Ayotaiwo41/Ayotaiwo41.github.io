@@ -66,6 +66,14 @@ $("lists").addEventListener("click", e => {
   b.closest(".list").append(f); b.remove();
 });
 
+/* ---------- Links to other pages open in a new tab ---------- */
+
+document.addEventListener("click", e => {
+  const a = e.target.closest?.("a[href]");
+  if (!a || /^(#|mailto:)/.test(a.getAttribute("href"))) return;
+  a.target = "_blank"; a.rel = "noopener";
+}, true);
+
 /* ---------- Professional and Personal tabs ---------- */
 
 function route() {
